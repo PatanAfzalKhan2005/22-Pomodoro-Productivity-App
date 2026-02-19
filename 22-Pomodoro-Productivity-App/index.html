@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content="Premium Pomodoro Productivity App - Boost your focus with a modern timer and task management system" />
+		<meta name="theme-color" content="#37353E" />
+		<title>FocusFlow - Premium Pomodoro Timer</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body data-theme="dark">
+		<aside class="sidebar" aria-label="Navigation">
+			<div class="sidebar-brand">
+				<div class="brand-icon">⏱️</div>
+				<div class="brand-text">
+					<h1 class="brand-title">FocusFlow</h1>
+					<p class="brand-subtitle">Premium Productivity</p>
+				</div>
+			</div>
+			<nav class="sidebar-nav" role="tablist">
+				<button class="nav-btn active" data-view="timer" role="tab" aria-selected="true">
+					<span class="nav-icon">⏱️</span>
+					<span>Timer</span>
+				</button>
+				<button class="nav-btn" data-view="tasks" role="tab" aria-selected="false">
+					<span class="nav-icon">✓</span>
+					<span>Tasks</span>
+				</button>
+				<button class="nav-btn" data-view="stats" role="tab" aria-selected="false">
+					<span class="nav-icon">📊</span>
+					<span>Statistics</span>
+				</button>
+			</nav>
+			<div class="sidebar-footer">
+				<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+					<span class="theme-icon">🌙</span>
+					<span class="theme-label">Dark Mode</span>
+				</button>
+			</div>
+		</aside>
+
+		<main class="app">
+
+			<section class="view view-timer active" data-view="timer">
+			<div class="card timer-card">
+				<div class="mode-switch" role="tablist">
+					<button class="mode-button active" data-mode="pomodoro" role="tab">
+						Pomodoro
+					</button>
+					<button class="mode-button" data-mode="short" role="tab">Short Break</button>
+					<button class="mode-button" data-mode="long" role="tab">Long Break</button>
+				</div>
+
+				<div class="progress-wrap">
+					<svg class="progress-ring" width="280" height="280">
+						<defs>
+							<linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+								<stop offset="0%" style="stop-color:#D3DAD9;stop-opacity:1" />
+								<stop offset="100%" style="stop-color:#44444E;stop-opacity:1" />
+							</linearGradient>
+						</defs>
+						<circle class="ring-track" cx="140" cy="140" r="100"></circle>
+						<circle class="ring-progress" cx="140" cy="140" r="100"></circle>
+					</svg>
+					<div class="timer-display" id="timerDisplay">25:00</div>
+				</div>
+
+				<div class="controls">
+					<button class="primary-button" id="startButton">Start</button>
+					<button class="ghost-button" id="pauseButton" disabled>Pause</button>
+					<button class="ghost-button" id="resetButton">Reset</button>
+				</div>
+
+				<div class="session-info">
+					<div>
+						Sessions completed: <span id="sessionCount">0</span>
+					</div>
+					<button class="text-button" id="resetSessions">Reset</button>
+				</div>
+			</div>
+			</section>
+
+			<section class="view view-tasks" data-view="tasks">
+			<div class="card tasks-card">
+				<header class="card-header">
+					<h2>Tasks</h2>
+					<div class="tasks-meta">
+						Completed: <span id="completedCount">0</span>
+					</div>
+				</header>
+
+				<form class="task-form" id="taskForm">
+					<input
+						type="text"
+						id="taskInput"
+						placeholder="Add a new task..."
+						autocomplete="off"
+						required
+					/>
+					<button class="primary-button" type="submit">Add</button>
+				</form>
+
+				<ul class="task-list" id="taskList"></ul>
+			</div>
+			</section>
+
+			<section class="view view-stats" data-view="stats">
+			<div class="stats-grid">
+				<div class="card stat-card">
+					<div class="stat-icon">🎯</div>
+					<div class="stat-value" id="totalSessions">0</div>
+					<div class="stat-label">Total Sessions</div>
+				</div>
+				<div class="card stat-card">
+					<div class="stat-icon">✓</div>
+					<div class="stat-value" id="totalTasks">0</div>
+					<div class="stat-label">Tasks Completed</div>
+				</div>
+				<div class="card stat-card">
+					<div class="stat-icon">⏱️</div>
+					<div class="stat-value" id="totalTime">0h</div>
+					<div class="stat-label">Focus Time</div>
+				</div>
+			</div>
+			</section>
+		</main>
+
+		<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+		<div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+			<div class="spinner"></div>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>
